@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# replays made by haunt.py and the seer state kept next to them
+runs/
+.medium-state.json

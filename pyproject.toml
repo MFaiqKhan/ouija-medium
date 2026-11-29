@@ -1,0 +1,6 @@
+# Medium is two scripts, not an installable package; this file only configures pytest.
+# Dependencies: ouija-grader (pip install -e ../ouija) and, for the tests, pytest.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
