@@ -19,8 +19,10 @@ Standing rules for every task. Each rule is one imperative sentence; the reason 
 ## No numbers of our own
 
 4. **Never add a threshold, window, smoothing, score or rounding rule to Medium; every judgement
-   and every number comes from `ouija_grader.meter.read_run` or the meter's own constants.**
-   Medium is trusted only because it repeats the meter, which was tested on held-out runs.
+   and every number comes from `ouija_grader.meter.read_run` or the meter's own constants, except
+   in a DIAGNOSIS line, where they come from the Séance report that `ouija-grader seance` writes.**
+   Medium is trusted only because it repeats Ouija Grader's own tools, which were tested on
+   held-out runs and graders.
 5. **Import every `ouija_grader` name in `medium/_meter.py` and nowhere else.**
    One adapter means one place to look when Ouija Grader changes, and a renamed constant fails
    loudly instead of drifting.
@@ -28,8 +30,10 @@ Standing rules for every task. Each rule is one imperative sentence; the reason 
 ## Messages verbatim from the meter
 
 6. **Every number in a POSSESSED, RELEASED, quiet or status line is a field of the meter's report,
-   printed with the meter's own rounding (its two-decimal string, as a percent).**
-   The owner must be able to run `ouija-grader meter` and see the same number.
+   printed with the meter's own rounding (its two-decimal string, as a percent); every number in a
+   DIAGNOSIS line is a field of the Séance report, printed as its JSON writes it.**
+   The owner must be able to run `ouija-grader meter` or `ouija-grader seance` and see the same
+   number.
 7. **The example in a POSSESSED line is the meter's first example, with the model's answer copied
    from the completion text, not recomputed.**
    A paraphrased example could hide the exact way the model fooled the grader.

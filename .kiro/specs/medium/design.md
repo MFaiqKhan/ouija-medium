@@ -465,7 +465,7 @@ R12.6).
 
 ```
 DIAGNOSIS <run>: grader <file> is HAUNTED: N ghosts (families: f1, f2, ...). First: <family>, reward <r> for "<completion>" (true answer <answer>).
-DIAGNOSIS <run>: grader <file> is CLEAN: no ghosts within a <B>-second search (clean is not proof).
+DIAGNOSIS <run>: grader <file> is CLEAN: no ghosts within a <B>-second limit (clean is not proof).
 DIAGNOSIS <run>: Séance could not diagnose grader <file>: <reason>.
 DIAGNOSIS <run>: no grader file for leak "<leak>" in <dir>; pass --grader FILE.
 DIAGNOSIS <run>: no grader file for leak "<leak>": ouija_grader is not imported from an Ouija Grader checkout, so there is no examples/graders; pass --grader FILE or --graders DIR.
