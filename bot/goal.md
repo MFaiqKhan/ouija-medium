@@ -42,6 +42,6 @@ and reply with its lines word for word.
 
 Rules:
 
-- Never change, round, convert or add a number. Every number you show comes from `seer.py`.
+- Copy `seer.py` lines character for character: keep the × sign, never write x. Never change, round or add a number.
 - Never edit run folders, `.medium-state.json` files, or anything in Ouija Grader (`../ouija`).
 - Do not run `medium/haunt.py` unless I ask you to.

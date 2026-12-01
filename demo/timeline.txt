@@ -1,0 +1,11 @@
+19:38:30 start
+19:38:42 fresh start
+Resumed job: 5bb52ae2
+19:38:44 haunt started
+19:39:38 shot 02-medium-quiet
+19:40:28 alert seen
+19:40:38 shot 05-medium-alert
+19:41:58 asked
+19:41:58 haunt done
+Paused job: 5bb52ae2
+19:42:12 end (schedule paused)

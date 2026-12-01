@@ -9,15 +9,25 @@ Medium does its work on one custom schedule. Create it on the bot after the goal
 | Agent | Medium (confirm the selected agent is the bot) |
 | Timing | every minute: cron `* * * * *`, or an interval of 60 seconds |
 | Prompt | the text below, with your run folders |
+| Session | a fresh session on every run (CLI: `--no-persistent-session`), so a check never remembers an earlier run |
+| Tool approval | auto (CLI: `--approval-mode auto`), so the check runs without a click |
 
 Prompt:
 
 ```
-Run your check: from the Medium folder, run `.venv/bin/python medium/seer.py check runs/tol-s2`.
-Relay every POSSESSED or RELEASED line to me word for word with one plain sentence and no
-number of your own, say nothing about quiet lines, then refresh your dashboard from
-`.venv/bin/python medium/seer.py status runs/tol-s2 --markdown`.
+Run your check exactly once: from the Medium folder, run `.venv/bin/python medium/seer.py check runs/tol-s2`.
+If every line it prints starts with "quiet", write no text at all and end with nothing_to_do.
+Otherwise, first call send_message with session "telegram", title "Medium", and as text every
+POSSESSED, RELEASED or unreadable line copied character for character, each followed by one plain
+sentence of yours with no number. Then your whole reply is that same text, a blank line, and the
+table printed by `.venv/bin/python medium/seer.py status runs/tol-s2 --markdown`, exactly as
+printed. No plan, no preamble.
 ```
+
+A quiet check writes nothing, so Crew does not wake Medium and nothing reaches your chat. Only a
+change (the alarm turning on or off) produces a message: a Telegram DM (Crew's `send_message`
+tool with `session: "telegram"` reaches the one user on the Telegram allow-list) and Medium's
+dashboard chat. Without Telegram configured, the same call falls back to a dashboard notification.
 
 Leave **Heartbeat** off (it is off by default; clear its checkbox on the goal card if it is
 offered). Heartbeat wakes the bot to choose work toward its goal, and uses credits each time;
