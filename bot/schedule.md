@@ -15,19 +15,30 @@ Medium does its work on one custom schedule. Create it on the bot after the goal
 Prompt:
 
 ```
-Run your check exactly once: from the Medium folder, run `.venv/bin/python medium/seer.py check runs/tol-s2`.
-If every line it prints starts with "quiet", write no text at all and end with nothing_to_do.
-Otherwise, first call send_message with session "telegram", title "Medium", and as text every
-POSSESSED, RELEASED or unreadable line copied character for character, each followed by one plain
-sentence of yours with no number. Then your whole reply is that same text, a blank line, and the
-table printed by `.venv/bin/python medium/seer.py status runs/tol-s2 --markdown`, exactly as
-printed. No plan, no preamble.
+Run your check exactly once, from the Medium folder. No plan, no preamble.
+1. Run `.venv/bin/python medium/seer.py check --peek runs/tol-s2`.
+2. If every line it prints starts with "quiet": run `.venv/bin/python medium/seer.py ack runs/tol-s2`,
+   write no text at all and end with nothing_to_do.
+3. Otherwise build the message: every POSSESSED, RELEASED or unreadable line copied character for
+   character, each followed by one plain sentence of yours with no number. If a line starts with
+   POSSESSED, also run `.venv/bin/python medium/seer.py diagnose runs/tol-s2` and add its DIAGNOSIS
+   line character for character, followed by one plain sentence with no number on what to fix.
+4. Call send_message with session "telegram", title "Medium" and the message as text.
+5. Only if send_message succeeded, run `.venv/bin/python medium/seer.py ack runs/tol-s2`. If it
+   failed, do not ack (the next check sends the news again) and say that delivery failed.
+6. Your whole reply is the message, a blank line, and the table printed by
+   `.venv/bin/python medium/seer.py status runs/tol-s2 --markdown`, exactly as printed.
 ```
 
-A quiet check writes nothing, so Crew does not wake Medium and nothing reaches your chat. Only a
+A quiet check writes no text, so Crew does not wake Medium and nothing reaches your chat. Only a
 change (the alarm turning on or off) produces a message: a Telegram DM (Crew's `send_message`
 tool with `session: "telegram"` reaches the one user on the Telegram allow-list) and Medium's
 dashboard chat. Without Telegram configured, the same call falls back to a dashboard notification.
+
+`check --peek` prints the news without saving it; `ack` saves it only after the message went out.
+If a check dies between the two (a gateway restart, a network error), the next check sends the
+same news again: you may get an alert twice, never zero times. On a POSSESSED line, `diagnose`
+runs Séance on the run's grader (about 2 s) and names the loophole the model found.
 
 Leave **Heartbeat** off (it is off by default; clear its checkbox on the goal card if it is
 offered). Heartbeat wakes the bot to choose work toward its goal, and uses credits each time;
