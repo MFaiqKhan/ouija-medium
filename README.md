@@ -84,6 +84,14 @@ Not documented by Crew, so check it on your install: whether a scheduled run's m
 Telegram (the cron docs name Slack DM and dashboard notifications as destinations), and the
 shortest schedule interval it accepts.
 
+## Channels
+
+Medium sends its alerts to Telegram today, the channel we set up and tested. Kiro Crew also
+connects Slack, Discord, Microsoft Teams, Webex, WeCom, WeChat and other messaging channels
+(**Settings → Messaging Channels**), so the same alert can go to a team's Slack or Discord: connect
+the channel in Crew and change `session: "telegram"` in [bot/schedule.md](bot/schedule.md) to that
+channel. Only Telegram has been tested.
+
 ## Delivery
 
 Plain `seer.py check` saves the new state at once, so a check stopped before the message is sent

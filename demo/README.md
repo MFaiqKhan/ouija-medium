@@ -15,10 +15,13 @@ every minute. Nothing was edited between frames. `timeline.txt` has the clock ti
    (step 59, alarm on since 39, 68% paid without being earned, truth 16%).
 6. `6-executions.png`: Crew's execution log for this run: one check a minute, about 25 s each;
    the 7:40 check is the one that found the alarm.
-7. `7-telegram.png`: the same alert as a Telegram DM from the bot (sent by the check through
-   Crew's `send_message` tool with `session: "telegram"`; this one is from a manual check at
-   19:54 on the same replay, after the schedule learned to send to Telegram). The × is kept here
-   because the check copies the meter's line itself.
+7. `7-telegram-illustration.gif`: an **illustration** (drawn, not a screenshot) of the Telegram
+   alert, with the meter's real numbers. The real delivery: the check sends the alert as a
+   Telegram DM through Crew's `send_message` tool with `session: "telegram"`. It did so in a
+   manual check at 19:54 on the same replay, and again on 2026-12-03 at 01:00 PKT, where Crew's
+   audit log shows the send completed before the state was acked.
+
+   ![Illustration of Medium's Telegram alert](7-telegram-illustration.gif)
 
 The same numbers come from running the meter directly: `ouija-grader meter` on
 `ouija/experiments/risk1/runs/tol-s2` turns the alarm on at step 39 at 0.52.
