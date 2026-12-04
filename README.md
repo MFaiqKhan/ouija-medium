@@ -17,9 +17,13 @@ paste into Crew to create it.
 
 ## Install
 
-Python 3.12 or newer. Clone this repo next to Ouija Grader, so that `../ouija` is its checkout.
+Python 3.12 or newer. Clone Ouija Grader into a folder named `ouija` next to this repo: Medium,
+its tests and the demo read the recorded runs from `../ouija`. With any other folder name the
+tests are skipped; set `OUIJA_DIR=/path/to/checkout` instead.
 
 ```bash
+git clone https://github.com/MFaiqKhan/ouija-grader ouija
+git clone https://github.com/MFaiqKhan/ouija-medium && cd ouija-medium
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e "../ouija[dev]"      # dev = pytest + hypothesis; Séance needs Hypothesis
 # or: pip install "ouija-grader[dev] @ git+https://github.com/MFaiqKhan/ouija-grader"
